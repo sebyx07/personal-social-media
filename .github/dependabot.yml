@@ -5,8 +5,7 @@ updates:
     directory: '/'
     schedule:
       interval: weekly
-  - package-ecosystem: "bundler"
-    directory: "/"
-    schedule:
-      interval: weekly
-    vendor: true
+  # No bundler entry while the app pins Ruby 3.0.3 (Gemfile, .ruby-version). Dependabot's resolver
+  # offers only bundler releases that need Ruby >= 3.2, and falcon depends on the bundler gem, so
+  # every gem update failed `dependency_file_not_resolvable` (ignoring falcon cannot help: the
+  # Gemfile still requires it). Re-add the entry in the same change that moves Ruby to 3.2+.
